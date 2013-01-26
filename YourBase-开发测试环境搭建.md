@@ -13,12 +13,12 @@ mvn eclipse:eclipse <br>
 
 ## 3. 修改YourBase的测试输出目录
 
-在eclipse中打开src/test/resources/hbase-site.xml文件，<br>
+在eclipse中打开yourbase-test/src/test/resources/hbase-site.xml文件，<br>
 根据您的实际情况修改一下yourbase.test.dir参数，默认是E:/yourbase/test，非Windows系统请记得修改。<br>
 
 ## 4. 启动HBase
 
-在eclipse中先打开src/test/java/com/codefollower/yourbase/test/start/HMasterStarter.java，<br>
+在eclipse中先打开yourbase-test/src/test/java/com/codefollower/yourbase/test/start/HMasterStarter.java，<br>
 然后按Ctrl+F11运行它，<br>
 当看到提示Waiting for region servers count to settle时，<br>
 再打开同目录中的HRegionServerStarter，同样按Ctrl+F11运行它，<br>
@@ -28,4 +28,4 @@ mvn eclipse:eclipse <br>
 
 ## 5. 运行测试用例
 
-在eclipse中右击src/test/java目录，点Run As -> JUnit Test就可以跑所有的测试用例了。
+在eclipse中右击yourbase-test目录，点Run As -> JUnit Test就可以跑所有的测试用例了。
