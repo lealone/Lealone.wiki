@@ -1,6 +1,6 @@
 ## 1. 下载项目源代码
 
-git clone https://github.com/zhh2009/YourBase.git
+git clone https://github.com/codefollower/YourBase.git
 
 ## 2. 导入maven工程
 
