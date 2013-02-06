@@ -34,17 +34,49 @@ H2数据库的[SQL语法](http://www.h2database.com/html/grammar.html)类似于M
 
 *   <strong>建表、删表</strong>
  
-    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
-    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
-    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
-    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
-    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+    ```
+    Statement stmt = conn.createStatement();
+    stmt.executeUpdate("CREATE TABLE IF NOT EXISTS test (f1 int primary key, f2 long)");
+    stmt.executeUpdate("DROP TABLE IF EXISTS test");
+    ```
 
-*   <strong>Insert、Update、Delete、Select</strong>
- 
-    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
-    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
-    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
-    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
-    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+*   <strong>Insert、Update、Select、Delete</strong>
+  
+    ```
+    stmt.executeUpdate("INSERT INTO test(f1, f2) VALUES(1, 2)");
+    stmt.executeUpdate("UPDATE test SET f2 = 1");
+    stmt.executeQuery("SELECT * FROM test");
+    stmt.executeUpdate("DELETE FROM test WHERE f1 = 1");
+    ```
+
+*   <strong>完整的例子</strong>
     
+    ```
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+public class JDBCExample {
+    public static void main(String[] args) throws Exception {
+        String url = "jdbc:yourbase:tcp://localhost:9092/hbasedb";
+        Connection conn = DriverManager.getConnection(url, "sa", "");
+        Statement stmt = conn.createStatement();
+        
+        stmt.executeUpdate("CREATE TABLE IF NOT EXISTS test (f1 int primary key, f2 long)");
+
+        stmt.executeUpdate("INSERT INTO test(f1, f2) VALUES(1, 2)");
+        stmt.executeUpdate("UPDATE test SET f2 = 1");
+        ResultSet rs = stmt.executeQuery("SELECT * FROM test");
+        while (rs.next()) {
+            System.out.println("f1=" + rs.getInt(1) + " f2=" + rs.getLong(2));
+            System.out.println();
+        }
+        stmt.executeUpdate("DELETE FROM test WHERE f1 = 1");
+
+        stmt.executeUpdate("DROP TABLE IF EXISTS test");
+    }
+}
+    ```
+    
+更多SQL的用法请看[YourBase使用文档](https://github.com/codefollower/YourBase/wiki/YourBase%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
