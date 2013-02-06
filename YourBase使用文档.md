@@ -38,3 +38,11 @@ COLUMN FAMILY:
 ```
 COLUMN FAMILY cf_name [ ( {[OPTIONS] | [columnDefinition]} [,...] ) ]
 ```
+
+例如:
+```
+CREATE HBASE TABLE IF NOT EXISTS t1 (
+	COLUMN FAMILY cf1
+)
+```
+创建了表T1，此表只有一个cf1列族
