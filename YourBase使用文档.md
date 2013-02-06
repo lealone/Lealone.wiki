@@ -19,4 +19,22 @@
 
 ## YourBase的扩展SQL
 
-为了支持HBase的表和列族，需要扩展出新的SQL建表语法
+为了支持HBase的表和列族，需要扩展出新的SQL建表语法:
+```
+CREATE HBASE TABLE [ IF NOT EXISTS ] name
+( { [SPLIT KEYS] | [OPTIONS] | COLUMN FAMILY } [,...] )
+```
+SPLIT KEYS:
+```
+SPLIT KEYS({key} [,...])
+```
+
+OPTIONS:
+```
+OPTIONS({key=value} [,...])
+```
+
+COLUMN FAMILY:
+```
+COLUMN FAMILY cf_name [ ( {[OPTIONS] | [columnDefinition]} [,...] ) ]
+```
