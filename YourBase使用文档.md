@@ -91,3 +91,29 @@ CREATE HBASE TABLE IF NOT EXISTS t4 (
 
 表t4定义了一个SPLIT KEYS，这样会预创建三个分区，分隔点是'1000'和'2000'，
 同是表t4还定义了三个列族。
+
+
+
+## 对HBASE TABLE的Insert、Update、Select、Delete
+
+* Insert
+
+  `INSERT INTO t4(_rowkey_, f1, f2, cf2.f5, cf3.f6) VALUES('1001', 10, 'str2', 'str5', 'str6')`<br/>
+  这条SQL会在t4表中插入一条记录，rowKey是'1001'，其中_rowkey_是一个伪字段，
+  f1，f2是列族cf1中的字段，因为在定义t4表时，cf1排在最前面，所以cf1是默认列族，默认列族的字段可以加也可以不加列族名前缀。
+  而cf2.f5, cf3.f6分别是列族cf2和cf3中的字段，虽然表中未定义它们，但是这是允许的，会动态创建它们
+
+* Update
+
+  `UPDATE t4 SET f1 = 20, cf3.f6 = 'str' WHERE _rowkey_ = '1001'`
+
+* Select
+
+  `SELECT f1, f2, cf3.f6 FROM t4`
+
+
+* Delete
+
+  `DELETE FROM t4`
+  删除t4表中的所有记录
+
