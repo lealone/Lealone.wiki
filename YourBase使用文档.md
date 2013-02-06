@@ -1,7 +1,7 @@
 看此方档前建议先看[YourBase快速入门](https://github.com/codefollower/YourBase/wiki/YourBase%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8)
 
 因为YourBase是从[H2数据库](http://www.h2database.com/html/main.html)发展而来的，<br/>
-所以H2数据库的使用文档也可当成YourBase的使用文档，大多数配置参数需要把h2这个名称替换yourbase。
+所以H2数据库的使用文档也可当成YourBase的使用文档，大多数配置参数需要把h2这个名称替换成yourbase。
 
 ## YourBase的SQL语法
 
