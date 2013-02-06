@@ -40,7 +40,7 @@ COLUMN FAMILY cf_name [ ( {[OPTIONS] | [columnDefinition]} [,...] ) ]
 ```
 
 HBASE TABLE是动态表，只需要定义列族，但是不需要定义具体列的类型，<br/>
-SPLIT KEYS用于创建预分区的切割键，<br/>
+SPLIT KEYS用于指定预分区的切割键，<br/>
 表级别的OPTIONS对应org.apache.hadoop.hbase.HTableDescriptor的参数选项，<br/>
 而COLUMN FAMILY级别的OPTIONS对应org.apache.hadoop.hbase.HColumnDescriptor的参数选项<br/><br/>
 
