@@ -18,7 +18,33 @@ H2数据库的[SQL语法](http://www.h2database.com/html/grammar.html)类似于M
 <p>通过JDBC使用YourBase的SQL引擎访问HBase时只需按JDBC的标准使用方式即可，不用直接依赖YourBase的任何类。</p>
 应用需要将[yourbase-client.jar](http://yourbase.googlecode.com/files/yourbase-client-0.10-RC3.jar)放到classpath下。
 
-*   创建JDBC Connection
-*   建表、删表
-*   Insert、Update、Delete、Select
+*   <strong>创建JDBC Connection</strong>
+ 
+    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+    ```
+    String url = "jdbc:yourbase:tcp://localhost:9092/hbasedb";
+    Connection conn = DriverManager.getConnection(url , "sa", "");
+    ```
+    URL中的"jdbc:yourbase:tcp"表示用tcp的方式连到localhost:9092, <strong>而hbasedb是数据库名，并且固定是它</strong> 。<br/>
+    "sa"是用户名，密码是空，首次访问数据库时如果用户名不存在会自动创建它们。
+
+    <strong>注: 并不需要显示调用Class.forName("com.codefollower.yourbase.Driver")加载YourBase的驱动类，<br/>
+    因为YourBase的运行环境需要JDK6或更高版本，从JDK6开始可自动加载注册驱动类。</strong><br/>
+
+
+*   <strong>建表、删表</strong>
+ 
+    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+
+*   <strong>Insert、Update、Delete、Select</strong>
+ 
+    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
+    在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
     
