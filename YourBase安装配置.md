@@ -73,7 +73,7 @@ YourBase分三种使用场景: <br/>
 客户端不再使用HBase自带的Client，而是使用yourbase-client.jar，
 把yourbase-client.jar放到应用的classpath中即可。
 
-
+接着看看[YourBase快速入门](https://github.com/codefollower/YourBase/wiki/YourBase%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8)
 
 ## 2.2 作为单机C/S架构的RDBMS使用
 
