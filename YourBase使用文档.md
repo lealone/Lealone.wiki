@@ -90,7 +90,7 @@ CREATE HBASE TABLE IF NOT EXISTS t4 (
 ```
 
 表t4定义了一个SPLIT KEYS，这样会预创建三个分区，分隔点是'1000'和'2000'，
-同是表t4还定义了三个列族。
+同时，表t4还定义了三个列族。
 
 
 
