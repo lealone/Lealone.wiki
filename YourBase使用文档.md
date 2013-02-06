@@ -39,6 +39,11 @@ COLUMN FAMILY:
 COLUMN FAMILY cf_name [ ( {[OPTIONS] | [columnDefinition]} [,...] ) ]
 ```
 
+HBASE TABLE是动态表，只需要定义列族，但是不需要定义具体列的类型，<br/>
+SPLIT KEYS用于创建预分区的切割键，<br/>
+表级别的OPTIONS对应org.apache.hadoop.hbase.HTableDescriptor的参数选项，<br/>
+而COLUMN FAMILY级别的OPTIONS对应org.apache.hadoop.hbase.HColumnDescriptor的参数选项<br/><br/>
+
 例如:
 ```
 CREATE HBASE TABLE IF NOT EXISTS t1 (
@@ -46,3 +51,43 @@ CREATE HBASE TABLE IF NOT EXISTS t1 (
 )
 ```
 创建了表T1，此表只有一个cf1列族
+
+
+```
+CREATE HBASE TABLE IF NOT EXISTS t2 (
+	OPTIONS(DEFERRED_LOG_FLUSH=false), 
+	COLUMN FAMILY cf2
+)
+```
+表t2配置了表级别的OPTIONS，把参数DEFERRED_LOG_FLUSH设为false。
+
+```
+CREATE HBASE TABLE IF NOT EXISTS t3 (
+	COLUMN FAMILY cf3 (
+		OPTIONS(MIN_VERSIONS=2, KEEP_DELETED_CELLS=true),
+		f1 int,
+		f2 varchar,
+		f3 date
+	)
+)
+```
+表t3定义了一个cf3列族，并定义了此列族的OPTIONS，另外预定义了三个字段
+
+```
+CREATE HBASE TABLE IF NOT EXISTS t4 (
+	SPLIT KEYS('1000', '2000'),
+	COLUMN FAMILY cf1 (
+		OPTIONS(MIN_VERSIONS=2, KEEP_DELETED_CELLS=true),
+		f1 int,
+		f2 varchar,
+		f3 date
+	),
+	COLUMN FAMILY cf2 (
+		OPTIONS(MIN_VERSIONS=2, KEEP_DELETED_CELLS=true)
+	)，
+	COLUMN FAMILY cf3
+)
+```
+
+表t4定义了一个SPLIT KEYS，这样会预创建三个分区，分隔点是'1000'和'2000'，
+同是表t4还定义了三个列族。
