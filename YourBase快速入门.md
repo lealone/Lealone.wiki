@@ -28,7 +28,7 @@ H2数据库的[SQL语法](http://www.h2database.com/html/grammar.html)类似于M
     URL中的"jdbc:yourbase:tcp"表示用tcp的方式连到localhost:9092, <strong>而hbasedb是数据库名，并且固定是它</strong> 。<br/>
     "sa"是用户名，密码是空，首次访问数据库时如果用户名不存在会自动创建它们。
 
-    <strong>注: 并不需要显示调用Class.forName("com.codefollower.yourbase.Driver")加载YourBase的驱动类，<br/>
+    <strong>注: 并不需要调用Class.forName("com.codefollower.yourbase.Driver")加载YourBase的驱动类，<br/>
     因为YourBase的运行环境需要JDK6或更高版本，从JDK6开始可自动加载注册驱动类。</strong><br/>
 
 
