@@ -1,1 +1,22 @@
-#YourBase使用文档
+看此方档前建议先看[YourBase快速入门](https://github.com/codefollower/YourBase/wiki/YourBase%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8)
+
+<p>因为YourBase从[H2数据库](http://www.h2database.com/html/main.html)发展而来的，
+所以H2数据库的使用文档也可当成YourBase的使用文档，需要把h2这个名称替换yourbase。</P>
+
+## YourBase的SQL语法
+
+[SQL Grammar] (http://www.h2database.com/html/grammar.html), 目前不支持索引和事务。
+
+## YourBase支持的Functions
+
+[Functions] (http://www.h2database.com/html/functions.html)。
+
+
+## YourBase支持的Data Types
+
+[Data Types] (http://www.h2database.com/html/datatypes.html)。
+
+
+## YourBase的扩展SQL
+
+为了支持HBase的表和列族，需要扩展出新的SQL建表语法
