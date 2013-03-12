@@ -1,35 +1,35 @@
-YourBase可作为[HBase](http://hbase.apache.org/)的分布式SQL引擎, 是对[H2关系数据库](http://www.h2database.com/html/main.html)的改进和扩展,<br/>
+Lealone可作为[HBase](http://hbase.apache.org/)的分布式SQL引擎, 是对[H2关系数据库](http://www.h2database.com/html/main.html)的改进和扩展,<br/>
 H2数据库的[SQL语法](http://www.h2database.com/html/grammar.html)类似于MySQL的[SQL语法](http://dev.mysql.com/doc/refman/5.1/zh/index.html)<br/>
-因为YourBase的SQL引擎也是从H2的SQL引擎发展而来，所以YourBase的SQL语法与H2数据库一样。
+因为Lealone的SQL引擎也是从H2的SQL引擎发展而来，所以Lealone的SQL语法与H2数据库一样。
 
 
-把YourBase的SQL引擎与HBase搭配使用时，可以参考下面的步骤:
+把Lealone的SQL引擎与HBase搭配使用时，可以参考下面的步骤:
 
-# 1. 安装配置YourBase和HBase
+# 1. 安装配置Lealone和HBase
 
 *   参考[HBase的文档](http://hbase.apache.org/book/quickstart.html)安装配置HBase,
-    然后按[YourBase安装配置文档](https://github.com/codefollower/YourBase/wiki/YourBase%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE)配置YourBase。
+    然后按[Lealone安装配置文档](https://github.com/codefollower/Lealone/wiki/Lealone%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE)配置Lealone。
 
-*   或者按照[YourBase开发测试环境搭建](https://github.com/codefollower/YourBase/wiki/YourBase%E5%BC%80%E5%8F%91%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA)中提到的方式，
+*   或者按照[Lealone开发测试环境搭建](https://github.com/codefollower/Lealone/wiki/Lealone%E5%BC%80%E5%8F%91%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA)中提到的方式，
     直接在Eclipse中运行HBase服务器。
 
 
 # 2. 通过JDBC和SQL访问HBase
-<p>通过JDBC使用YourBase的SQL引擎访问HBase时只需按JDBC的标准使用方式即可，不用直接依赖YourBase的任何类。</p>
-应用需要将[yourbase-client.jar](http://yourbase.googlecode.com/files/yourbase-client-0.10-RC3.jar)放到classpath下。
+<p>通过JDBC使用Lealone的SQL引擎访问HBase时只需按JDBC的标准使用方式即可，不用直接依赖Lealone的任何类。</p>
+应用需要将[lealone-client.jar](http://lealone.googlecode.com/files/lealone-client-0.10-RC3.jar)放到classpath下。
 
 *   <strong>创建JDBC Connection</strong>
  
     在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
     ```
-    String url = "jdbc:yourbase:tcp://localhost:9092/hbasedb";
+    String url = "jdbc:lealone:tcp://localhost:9092/hbasedb";
     Connection conn = DriverManager.getConnection(url , "sa", "");
     ```
-    URL中的"jdbc:yourbase:tcp"表示用tcp的方式连到localhost:9092, <strong>而hbasedb是数据库名，并且固定是它</strong> 。<br/>
+    URL中的"jdbc:lealone:tcp"表示用tcp的方式连到localhost:9092, <strong>而hbasedb是数据库名，并且固定是它</strong> 。<br/>
     "sa"是用户名，密码是空，首次访问数据库时如果用户名不存在会自动创建它们。
 
-    <strong>注: 并不需要调用Class.forName("com.codefollower.yourbase.Driver")加载YourBase的驱动类，<br/>
-    因为YourBase的运行环境需要JDK6或更高版本，从JDK6开始可自动加载注册驱动类。</strong><br/>
+    <strong>注: 并不需要调用Class.forName("com.codefollower.lealone.Driver")加载Lealone的驱动类，<br/>
+    因为Lealone的运行环境需要JDK6或更高版本，从JDK6开始可自动加载注册驱动类。</strong><br/>
 
 
 *   <strong>建表、删表</strong>
@@ -59,7 +59,7 @@ import java.sql.Statement;
 
 public class JDBCExample {
     public static void main(String[] args) throws Exception {
-        String url = "jdbc:yourbase:tcp://localhost:9092/hbasedb";
+        String url = "jdbc:lealone:tcp://localhost:9092/hbasedb";
         Connection conn = DriverManager.getConnection(url, "sa", "");
         Statement stmt = conn.createStatement();
         
@@ -79,4 +79,4 @@ public class JDBCExample {
 }
     ```
     
-更多SQL的用法请看[YourBase使用文档](https://github.com/codefollower/YourBase/wiki/YourBase%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
+更多SQL的用法请看[Lealone使用文档](https://github.com/codefollower/Lealone/wiki/Lealone%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
