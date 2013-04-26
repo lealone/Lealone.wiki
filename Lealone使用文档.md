@@ -5,7 +5,7 @@
 
 ## Lealone的SQL语法
 
-[SQL Grammar] (http://www.h2database.com/html/grammar.html), 目前不支持索引和事务。
+[SQL Grammar] (http://www.h2database.com/html/grammar.html)
 
 ## Lealone支持的Functions
 
