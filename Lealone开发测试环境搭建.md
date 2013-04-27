@@ -1,3 +1,5 @@
+**注: 不需要额外装HBase、Hadoop、Zookeeper**
+
 ## 1. 下载项目源代码
 
 git clone https://github.com/codefollower/Lealone.git
