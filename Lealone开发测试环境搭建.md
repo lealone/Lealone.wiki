@@ -28,11 +28,6 @@ mvn eclipse:eclipse <br>
 在HMasterStarter这个Console最后出现Master has completed initialization这样的信息时就表示它启动成功了，<br>
 而HRegionServerStarter这个Console最后出现Done with post open deploy task这样的信息时说明它启动成功了。<br>
 
-接着打开同目录中的BookieServerStarter，同样按Ctrl+F11运行它，<br>
-
-最后再运行同目录中的TSOServerStarter，<br>
-
-BookieServerStarter和TSOServerStarter是为了支持事务。<br>
 
 ## 5. 运行测试用例
 
