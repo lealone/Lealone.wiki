@@ -23,7 +23,7 @@
 
 * lealone-olap 
 
-  新的olap存储引擎
+  新的OLAP存储引擎
   
 * lealone-regular 
 
