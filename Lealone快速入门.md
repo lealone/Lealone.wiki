@@ -16,7 +16,7 @@ H2数据库的[SQL语法](http://www.h2database.com/html/grammar.html)类似于M
 
 # 2. 通过JDBC和SQL访问HBase
 <p>通过JDBC使用Lealone的SQL引擎访问HBase时只需按JDBC的标准使用方式即可，不用直接依赖Lealone的任何类。</p>
-应用需要将[lealone-client.jar](http://lealone.googlecode.com/files/lealone-client-0.10-RC3.jar)放到classpath下。
+应用需要将lealone-client.jar放到classpath下。
 
 *   <strong>创建JDBC Connection</strong>
  
