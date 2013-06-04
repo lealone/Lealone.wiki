@@ -20,10 +20,6 @@
 * lealone-mvstore 
 
   H2数据库的MVStore存储引擎代码，即可用于嵌入式也可用于单机C/S模式
-
-* lealone-olap 
-
-  新的OLAP存储引擎
   
 * lealone-regular 
 
