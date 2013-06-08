@@ -21,7 +21,7 @@
 
   H2数据库的MVStore存储引擎代码，即可用于嵌入式也可用于单机C/S模式
   
-* lealone-regular 
+* lealone-pagestore 
 
   H2数据库的regular存储引擎代码，即可用于嵌入式也可用于单机C/S模式
 
