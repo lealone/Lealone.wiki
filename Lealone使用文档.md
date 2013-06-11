@@ -1,6 +1,6 @@
 看此文档前建议先看[Lealone快速入门](https://github.com/codefollower/Lealone/wiki/Lealone%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8)
 
-因为Lealone是从[H2数据库](http://www.h2database.com/html/main.html)发展而来的，<br/>
+因为Lealone是从[H2数据库](http://www.h2database.com/html/main.html)的SQL引擎发展而来的，<br/>
 所以H2数据库的使用文档也可当成Lealone的使用文档，大多数配置参数需要把h2这个名称替换成lealone。
 
 ## Lealone的SQL语法
