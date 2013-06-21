@@ -50,8 +50,8 @@
 	>>> cur.fetchone()
 	(1, 20L)
 	>>>
-	>>> cur.close()
-	>>>
 	>>> conn.commit()
+	>>>
+	>>> cur.close()
 	>>>
 ```
