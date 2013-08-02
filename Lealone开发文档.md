@@ -20,6 +20,13 @@
 * lealone-mvstore 
 
   H2数据库的MVStore存储引擎代码，即可用于嵌入式也可用于单机C/S模式
+<<<<<<< HEAD
+=======
+  
+* lealone-pagestore 
+
+  H2数据库的pagestore存储引擎代码，即可用于嵌入式也可用于单机C/S模式
+>>>>>>> fa92b9f6afd75a798b249c4f20d76fd231208388
 
 * lealone-sql 
 
