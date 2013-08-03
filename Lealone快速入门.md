@@ -85,4 +85,20 @@ public class JDBCExample {
 }
     ```
     
+*   <strong>编译运行上面的例子</strong>
+
+    ```
+//编译: 
+javac JDBCExample.java
+    ```
+
+    ```
+//运行: 
+//windows环境: 
+java -classpath .;lealone-client.jar JDBCExample
+
+//linux环境:   
+java -classpath .:lealone-client.jar JDBCExample
+    ```
+
 更多SQL的用法请看[Lealone使用文档](https://github.com/codefollower/Lealone/wiki/Lealone%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
