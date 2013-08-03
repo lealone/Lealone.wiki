@@ -80,7 +80,7 @@ public class JDBCExample {
         }
         stmt.executeUpdate("DELETE FROM test WHERE f1 = 1");
 
-        stmt.executeUpdate("DROP TABLE IF EXISTS test");
+        //stmt.executeUpdate("DROP TABLE IF EXISTS test");
     }
 }
     ```
