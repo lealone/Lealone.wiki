@@ -10,7 +10,7 @@
 先不启动HBase，配置好hbase-site.xml后，再加上下面这个参数:
 ```	
 	<property>
-		<name>lealone.pg.server.enable</name>
+		<name>lealone.pg.server.enabled</name>
 		<value>true</value>
 	</property>
 ```
