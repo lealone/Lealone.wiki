@@ -5,7 +5,7 @@
 在Eclipse中点Window->Preferences->Java->Code Style->Formatter->Import,
 
 把lealone.code.style.xml文件导入进来，
-提交代码时需要格式化，缩进用4个空格。
+提交代码时需要格式化，缩进用4个空格，文本文件编码使用UTF-8。
 
 ## Lealone源代码的目录结构
 
