@@ -13,12 +13,7 @@ mvn eclipse:eclipse <br>
 然后在eclipse中选File->Import->General->Existing Projects into Workspace，<br>
 最后点Browse按钮找到刚才生成的eclipse工程项目。<br>
 
-## 3. 修改Lealone的测试输出目录
-
-在eclipse中打开lealone-test/src/test/resources/hbase-site.xml文件，<br>
-根据您的实际情况修改一下lealone.test.dir参数，默认是E:/lealone/test，非Windows系统请记得修改。<br>
-
-## 4. 启动HBase
+## 3. 启动HBase
 
 在eclipse中先打开lealone-test/src/test/java/com/codefollower/lealone/test/start/HMasterStarter.java，<br>
 然后按Ctrl+F11运行它，<br>
@@ -29,6 +24,6 @@ mvn eclipse:eclipse <br>
 而HRegionServerStarter这个Console最后出现Done with post open deploy task这样的信息时说明它启动成功了。<br>
 
 
-## 5. 运行测试用例
+## 4. 运行测试用例
 
 在eclipse中右击lealone-test目录，点Run As -> JUnit Test就可以跑所有的测试用例了。
