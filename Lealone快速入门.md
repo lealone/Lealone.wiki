@@ -25,12 +25,14 @@ H2数据库的[SQL语法](http://www.h2database.com/html/grammar.html)类似于M
     String url = "jdbc:lealone:tcp://localhost:9092/hbasedb";
     Connection conn = DriverManager.getConnection(url , "sa", "");
     ```
+
     URL中的"jdbc:lealone:tcp"表示用tcp的方式连到localhost:9092, <br/>
     <strong>而hbasedb是数据库名，并且固定是它</strong> 。<br/><br/>
     JDBC URL的语法是: 
-```
+    ```
 {jdbc:lealone:tcp://} {regionServer1HostName:regionServer1TcpPort,regionServer2HostName:regionServer2TcpPort,...} {/hbasedb}
-``` 
+    ``` 
+
     如果指定了多个regionServer地址，那么会随机选择一个，然后与它建立连接。<br/><br/>
     sa是用户名，密码是空，首次访问数据库时如果用户名不存在会自动创建它们。
 
