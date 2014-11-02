@@ -15,7 +15,7 @@ mvn eclipse:eclipse <br>
 
 ## 3. 启动HBase
 
-在eclipse中先打开lealone-test/src/test/java/com/codefollower/lealone/test/start/HMasterStarter.java，<br>
+在eclipse中先打开lealone-test/src/test/java/org/lealone/test/start/HMasterStarter.java，<br>
 然后按Ctrl+F11运行它，<br>
 当看到提示Waiting for region servers count to settle时，<br>
 再打开同目录中的HRegionServerStarter，同样按Ctrl+F11运行它，<br>

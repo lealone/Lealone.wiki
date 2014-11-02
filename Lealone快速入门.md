@@ -34,7 +34,7 @@ H2数据库的[SQL语法](http://www.h2database.com/html/grammar.html)类似于M
     如果指定了多个regionServer地址，那么会随机选择一个，然后与它建立连接。<br/><br/>
     sa是用户名，密码是空，首次访问数据库时如果用户名不存在会自动创建它们。
 
-    <strong>注: 并不需要调用Class.forName("com.codefollower.lealone.Driver")加载Lealone的驱动类，<br/>
+    <strong>注: 并不需要调用Class.forName("org.lealone.Driver")加载Lealone的驱动类，<br/>
     因为Lealone的运行环境需要JDK6或更高版本，从JDK6开始可自动加载注册驱动类。</strong><br/>
 
 
