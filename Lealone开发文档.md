@@ -9,17 +9,33 @@
 
 ## Lealone源代码的目录结构
 
+* lealone-common
+
+  公共代码，例如一些工具类
+
 * lealone-client
 
   客户端代码，实现了JDBC 4.0规范的常用功能
+
+* lealone-sql 
+
+  SQL引擎的代码
+
+* lealone-server 
+
+  TCP server接收client端发来的请求，实现client和server之间的传输协议
 
 * lealone-hbase
 
   lealone的SQL引擎与HBase之间的桥接代码
 
-* lealone-sql 
+* lealone-cassandra
 
-  SQL引擎的代码
+  lealone的SQL引擎与Cassandra之间的桥接代码
+
+* lealone-cbase
+
+  新的CBase存储引擎
 
 * lealone-test
 

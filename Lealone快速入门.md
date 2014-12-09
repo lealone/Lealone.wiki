@@ -22,11 +22,11 @@ H2数据库的[SQL语法](http://www.h2database.com/html/grammar.html)类似于M
  
     在创建连接之前，需要提供JDBC URL、用户名和密码，<br/>
     ```
-    String url = "jdbc:lealone:tcp://localhost:9092/hbasedb";
+    String url = "jdbc:lealone:tcp://localhost:5210/hbasedb";
     Connection conn = DriverManager.getConnection(url , "sa", "");
     ```
 
-    URL中的"jdbc:lealone:tcp"表示用tcp的方式连到localhost:9092, <br/>
+    URL中的"jdbc:lealone:tcp"表示用tcp的方式连到localhost:5210, <br/>
     <strong>而hbasedb是数据库名，并且固定是它</strong> 。<br/><br/>
     JDBC URL的语法是: 
     ```
@@ -67,7 +67,7 @@ import java.sql.Statement;
 
 public class JDBCExample {
     public static void main(String[] args) throws Exception {
-        String url = "jdbc:lealone:tcp://localhost:9092/hbasedb";
+        String url = "jdbc:lealone:tcp://localhost:5210/hbasedb";
         Connection conn = DriverManager.getConnection(url, "sa", "");
         Statement stmt = conn.createStatement();
         

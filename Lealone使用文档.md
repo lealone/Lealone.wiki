@@ -17,11 +17,11 @@
 [Data Types] (http://www.h2database.com/html/datatypes.html)
 
 
-## Lealone的扩展SQL
+## Lealone的SQL扩展
 
 为了支持HBase的表和列族，需要扩展出新的SQL建表语法:
 ```
-CREATE HBASE TABLE [ IF NOT EXISTS ] name
+CREATE TABLE [ IF NOT EXISTS ] name
 ( { [SPLIT KEYS] | [OPTIONS] | COLUMN FAMILY } [,...] )
 ```
 SPLIT KEYS:
@@ -39,22 +39,22 @@ COLUMN FAMILY:
 COLUMN FAMILY cf_name [ ( {[OPTIONS] | [columnDefinition]} [,...] ) ]
 ```
 
-HBASE TABLE是动态表，只需要定义列族，但是不需要定义具体列的类型，<br/>
+HBase的表是动态表，只需要定义列族，但是不需要定义具体列的类型，<br/>
 SPLIT KEYS用于指定预分区的切割键，<br/>
 表级别的OPTIONS对应org.apache.hadoop.hbase.HTableDescriptor的参数选项，<br/>
 而COLUMN FAMILY级别的OPTIONS对应org.apache.hadoop.hbase.HColumnDescriptor的参数选项<br/><br/>
 
 例如:
 ```
-CREATE HBASE TABLE IF NOT EXISTS t1 (
+CREATE TABLE IF NOT EXISTS t1 (
 	COLUMN FAMILY cf1
 )
 ```
-创建了表T1，此表只有一个cf1列族
+创建了表t1，此表只有一个cf1列族
 
 
 ```
-CREATE HBASE TABLE IF NOT EXISTS t2 (
+CREATE TABLE IF NOT EXISTS t2 (
 	OPTIONS(DEFERRED_LOG_FLUSH=false), 
 	COLUMN FAMILY cf2
 )
@@ -62,7 +62,7 @@ CREATE HBASE TABLE IF NOT EXISTS t2 (
 表t2配置了表级别的OPTIONS，把参数DEFERRED_LOG_FLUSH设为false。
 
 ```
-CREATE HBASE TABLE IF NOT EXISTS t3 (
+CREATE TABLE IF NOT EXISTS t3 (
 	COLUMN FAMILY cf3 (
 		OPTIONS(MIN_VERSIONS=2, KEEP_DELETED_CELLS=true),
 		f1 int,
@@ -74,7 +74,7 @@ CREATE HBASE TABLE IF NOT EXISTS t3 (
 表t3定义了一个cf3列族，并定义了此列族的OPTIONS，另外预定义了三个字段
 
 ```
-CREATE HBASE TABLE IF NOT EXISTS t4 (
+CREATE TABLE IF NOT EXISTS t4 (
 	SPLIT KEYS('1000', '2000'),
 	COLUMN FAMILY cf1 (
 		OPTIONS(MIN_VERSIONS=2, KEEP_DELETED_CELLS=true),
@@ -94,7 +94,7 @@ CREATE HBASE TABLE IF NOT EXISTS t4 (
 
 
 
-## 对HBASE TABLE的Insert、Update、Select、Delete
+## 对HBase表进行Insert、Update、Select、Delete
 
 * Insert
 
