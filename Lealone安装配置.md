@@ -1,6 +1,6 @@
 ## 1. 获取Lealone的jar包
 
-* 可直接使用已构建好的jar包，在[这里](https://github.com/codefollower/Lealone/tree/master/jars)下载<br/>
+* 可直接使用已构建好的jar包，在[这里](https://github.com/codefollower/Lealone/tree/master/lealone/lib)下载<br/>
 (lealone-client.jar、lealone-hbase.jar、lealone-sql.jar这三个jar包是必须的)<br/><br/>
 * 或者可以从源码构建，步骤如下:
 
