@@ -41,10 +41,13 @@
 
   lealone与MySQL之间的桥接代码
 
- * lealone-storage-postgresql
+* lealone-storage-postgresql
 
   lealone与PostgreSQL之间的桥接代码
 
+* lealone-transaction
+
+  事务引擎的代码
 
 * lealone-test
 
