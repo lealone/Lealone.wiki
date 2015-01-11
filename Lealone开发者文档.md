@@ -1,8 +1,6 @@
 ## Lealone开发环境
 
 * Eclipse 3.8.2+
-* Cassandra 2.1+
-* HBase 0.94.2+(只支持0.94系列版本)
 * JDK 1.7+
 * Maven 2或3
 

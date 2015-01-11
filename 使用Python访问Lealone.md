@@ -29,7 +29,7 @@
 	>>> import psycopg2
 	
 
-	//默认端口是5435，数据库名目前必须是 hbasedb
+	//默认端口是5435，
 	//如果是第一次执行connect，服务器端会初始化大量的与PostgreSQL相关的pg_catalog，会耗时15到20秒(TODO: 这一步需要再改进)
 	>>> conn = psycopg2.connect(host='localhost', port=5435, user='postgres', password='postgres', database='hbasedb')
 	>>> cur = conn.cursor()

@@ -25,17 +25,26 @@
 
   TCP server接收client端发来的请求，实现client和server之间的传输协议
 
-* lealone-hbase
+* lealone-storage-cbase
+
+  新的CBase存储引擎
+
+* lealone-storage-hbase
 
   lealone的SQL引擎与HBase之间的桥接代码
 
-* lealone-cassandra
+* lealone-storage-cassandra
 
   lealone的SQL引擎与Cassandra之间的桥接代码
 
-* lealone-cbase
+* lealone-storage-mysql
 
-  新的CBase存储引擎
+  lealone与MySQL之间的桥接代码
+
+ * lealone-storage-postgresql
+
+  lealone与PostgreSQL之间的桥接代码
+
 
 * lealone-test
 

@@ -13,9 +13,21 @@ mvn eclipse:eclipse <br>
 然后在eclipse中选File->Import->General->Existing Projects into Workspace，<br>
 最后点Browse按钮找到刚才生成的eclipse工程项目。<br>
 
-## 3. 启动HBase
+## 3. 独立运行Lealone
 
-在eclipse中先打开lealone-test/src/test/java/org/lealone/test/start/HMasterStarter.java，<br>
+在lealone-test-rdbms子工程中，<br>
+org.lealone.test.cbase包的代码对应Lealone的CBase存储引擎，<br>
+可以有三种运行模式：embedded、client_server、cluster，对应的子目录下面都有启动程序。
+
+## 4. Lealone与MySQL或与PostgreSQL搭配运行
+
+在lealone-test-rdbms子工程中，<br>
+org.lealone.test.mysql包的代码对应MySQL的启动程序，<br>
+org.lealone.test.postgresql包的代码对应PostgreSQL的启动程序。
+
+## 5. Lealone与HBase搭配运行
+
+在eclipse中先打开lealone-test-hbase/src/test/java/org/lealone/hbase/start/HMasterStarter.java，<br>
 然后按Ctrl+F11运行它，<br>
 当看到提示Waiting for region servers count to settle时，<br>
 再打开同目录中的HRegionServerStarter，同样按Ctrl+F11运行它，<br>
@@ -24,6 +36,10 @@ mvn eclipse:eclipse <br>
 而HRegionServerStarter这个Console最后出现Done with post open deploy task这样的信息时说明它启动成功了。<br>
 
 
-## 4. 运行测试用例
+## 6. Lealone与Cassandra搭配运行
 
-在eclipse中右击lealone-test目录，点Run As -> JUnit Test就可以跑所有的测试用例了。
+可以直接运行lealone-test-cassandra/src/test/java/org/lealone/cassandra/start/CassandraStarter.java
+
+## 7. 运行测试用例
+
+以lealone-test为前缀的子工程都是测试代码，在Eclipse中点Run As -> JUnit Test就可以跑相关测试用例了。

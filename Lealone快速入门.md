@@ -27,7 +27,6 @@ H2数据库的[SQL语法](http://www.h2database.com/html/grammar.html)类似于M
     ```
 
     URL中的"jdbc:lealone:tcp"表示用tcp的方式连到localhost:5210, <br/>
-    <strong>而hbasedb是数据库名，并且固定是它</strong> 。<br/><br/>
     JDBC URL的语法是: 
     ```
 {jdbc:lealone:tcp://} {regionServer1HostName:regionServer1TcpPort,regionServer2HostName:regionServer2TcpPort,...} {/hbasedb}
