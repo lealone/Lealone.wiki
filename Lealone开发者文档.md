@@ -6,9 +6,6 @@
 * JDK 1.7+
 * Maven 2或3
 
-## Cassandra用户指南(TODO)
-
-
 ## Lealone开发文档
 
 1. [Lealone开发测试环境搭建](https://github.com/codefollower/Lealone/wiki/Lealone%E5%BC%80%E5%8F%91%E6%B5%8B%E8%AF%95%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA)
