@@ -1,15 +1,15 @@
 
-### 0. 开发环境
+### 1. 开发环境
 
 * Eclipse 3.8.2+
 * JDK 1.7+
 * Maven 2或3
 
-### 1. 下载项目源代码
+### 2. 下载项目源代码
 
 git clone https://github.com/codefollower/Lealone.git
 
-### 2. 导入maven工程
+### 3. 把Lealone的代码导入Eclipse
 
 如果在eclipse中安装了maven插件，比如m2eclipse，直接在eclipse中导入Lealone的maven工程即可；<br>
 否则的话，可以用命令行的方式: <br>
@@ -18,15 +18,16 @@ mvn eclipse:eclipse <br>
 然后在eclipse中选File->Import->General->Existing Projects into Workspace，<br>
 最后点Browse按钮找到刚才生成的eclipse工程项目。<br>
 
-### 3. 启动Lealone
+### 4. 启动Lealone并运行测试用例
 
-在lealone-test子工程中，<br>
-org.lealone.test.cbase包的代码对应Lealone的CBase存储引擎，<br>
-可以有三种运行模式：embedded、client_server、cluster，对应的子目录下面都有启动程序。
+Lealone有三种运行模式：embedded、client_server、cluster <br>
+分别对应lealone-test子工程org.lealone.test.start包的3个子目录，里面有对应的启动程序，<br>
+比如以client_server模式来运行测试用例时，先运行TcpServerStart，<br>
+提示下面这行信息时就表示启动成功了:<br>
+`Lealone TCP Server started, listening address: localhost, port: 5210`
 
-### 4. 运行测试用例
-
-lealone-test子工程都是测试代码，在Eclipse中点Run As -> JUnit Test就可以跑相关测试用例了。
+<br>
+然后在Eclipse中右击lealone-test子工程名，点Run As -> JUnit Test就可以跑所有测试用例了。
 
 
 ### 5. Lealone的代码风格
@@ -45,6 +46,10 @@ lealone-test子工程都是测试代码，在Eclipse中点Run As -> JUnit Test�
 * lealone-client
 
   客户端代码，实现了JDBC 4.0规范的常用功能
+
+* lealone-cluster
+
+  集群相关的代码
 
 * lealone-sql 
 
@@ -69,4 +74,3 @@ lealone-test子工程都是测试代码，在Eclipse中点Run As -> JUnit Test�
 * lealone-test
 
   所有测试用例的代码
-
