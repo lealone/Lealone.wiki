@@ -2,9 +2,11 @@
 
 1. [快速入门](https://github.com/codefollower/Lealone/wiki/Lealone%E7%94%A8%E6%88%B7%E6%96%87%E6%A1%A3#1-%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8)
 
-2. [使用文档](https://github.com/codefollower/Lealone/wiki/Lealone%E7%94%A8%E6%88%B7%E6%96%87%E6%A1%A3#2-%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
+2. [搭建Lealone集群]()
 
-3. [使用Python客户端](https://github.com/codefollower/Lealone/wiki/Lealone%E7%94%A8%E6%88%B7%E6%96%87%E6%A1%A3#3-%E4%BD%BF%E7%94%A8python%E5%AE%A2%E6%88%B7%E7%AB%AF)
+3. [SQL Reference]()
+
+4. [使用Python客户端](https://github.com/codefollower/Lealone/wiki/Lealone%E7%94%A8%E6%88%B7%E6%96%87%E6%A1%A3#3-%E4%BD%BF%E7%94%A8python%E5%AE%A2%E6%88%B7%E7%AB%AF)
 
 
 # 1. 快速入门
@@ -70,7 +72,7 @@ public class CRUDExample {
 > java -cp .;E:\lealone-1.0.0\lib\lealone-client-1.0.0.jar;E:\lealone-1.0.0\lib\lealone-common-1.0.0.jar CRUDExample
 
 
-### 1.6. 启动Lealone (在单机上模拟cluster模式)
+# 2. 搭建Lealone集群
 
 如果1.4小节中的Lealone还在运行，按Ctrl + C停止Lealone，<br>
 接下来在单机上模拟有3个节点的Lealone集群:
@@ -97,33 +99,26 @@ public class CRUDExample {
 * 运行1.5小节的CRUD Example，不需要改代码，运行方式也一样
   
 
-# 2. 使用文档
+# 3. SQL Reference
 
 因为Lealone的SQL引擎从[H2数据库](http://www.h2database.com/html/main.html)的SQL引擎发展而来，<br/>
 所以Lealone的SQL用法与H2数据库一样。
 
-### 2.1. Lealone的SQL语法
+* [SQL Grammar] (http://www.h2database.com/html/grammar.html)
 
-[SQL Grammar] (http://www.h2database.com/html/grammar.html)
+* [Functions] (http://www.h2database.com/html/functions.html)
 
-### 2.2. Lealone支持的Functions
+* [Data Types] (http://www.h2database.com/html/datatypes.html)
 
-[Functions] (http://www.h2database.com/html/functions.html)
+# 4. 使用Python客户端
 
-
-### 2.3. Lealone支持的Data Types
-
-[Data Types] (http://www.h2database.com/html/datatypes.html)
-
-# 3. 使用Python客户端
-
-### 3.1. 安装Python和Psycopg
+### 4.1. 安装Python和Psycopg
 
 * 下载[Python] (http://www.python.org/) 安装后最好将Python的根目录加入PATH环境变量
 * 下载[Psycopg] (http://www.psycopg.org/psycopg/) Windows平台可以直接将Psycopg安装到Python的根目录下
 
 
-### 3.2. 配置Lealone
+### 4.2. 配置Lealone
 
 打开**E:\lealone-1.0.0\conf\lealone.yaml**文件，<br/>
 在文件最后加上下面这行代码启用pg_server: <br/>
@@ -133,7 +128,7 @@ public class CRUDExample {
 <br/>然后重新启动Lealone
 
 
-### 3.3. 用Python交互式客户端访问Lealone
+### 4.3. 用Python交互式客户端访问Lealone
 
 ```
 	C:\Users\Administrator> python
