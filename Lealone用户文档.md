@@ -124,7 +124,10 @@ public class CRUDExample {
 
 ### 3.2. 配置Lealone
 
-TODO
+打开**E:\lealone-1.0.0\conf\lealone.yaml**文件，在文件最后加上下面这行代码启用pg_server <br/>
+> pg_server_enabled: true
+
+<br/>然后重新启动Lealone
 
 
 ### 3.3. 用Python交互式客户端访问Lealone
@@ -139,9 +142,9 @@ TODO
 	>>> import psycopg2
 	
 
-	//默认端口是5435，
+	//默认端口是5211，
 	//如果是第一次执行connect，服务器端会初始化大量的与PostgreSQL相关的pg_catalog，会耗时几秒
-	>>> conn = psycopg2.connect(host='localhost', port=5435, user='postgres', password='postgres', database='test')
+	>>> conn = psycopg2.connect(host='localhost', port=5211, user='postgres', password='postgres', database='pg_test')
 	>>> cur = conn.cursor()
 	
 	>>>
