@@ -90,8 +90,9 @@ public class CRUDExample {
   如果在Node1的命令行控制台中看到类似下面的信息，说明Node2成功加入集群了，Node3类似: <br>
   > Node /127.0.0.2 is now part of the cluster
   
-  <p>**注:** lealone.yaml文件中配置了一个seeds: **"127.0.0.1"**，表示node1是种子节点，所以要选运行，<br>
-  node2和node3谁先运行不重要。
+  <p>**注:** lealone.yaml文件中配置了一个seeds: **"127.0.0.1"**，<br>
+  表示Node1是种子节点，所以要先运行，<br>
+  Node2和Node3谁先运行不重要。
 
 * 运行1.5小节的CRUD Example，不需要改代码，运行方式也一样
   
