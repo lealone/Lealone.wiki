@@ -20,15 +20,21 @@
 <p>假设源代码放在**E:\lealone**
 
 ### 1.3. 从源代码构建
-进入**E:\lealone**目录，运行: `mvn clean package assembly:assembly -Dmaven.test.skip=true`
-<p>生成的文件放在**E:\lealone\target**目录中
 
-### 1.4. 启动Lealone
-进入**E:\lealone\git\target\lealone-x.y.z\bin**目录(其中x.y.z代表实际的版本号)，运行: `lealone.bat`
+进入**E:\lealone**目录，运行: `mvn clean package assembly:assembly -Dmaven.test.skip=true`
+<p>生成的文件放在**E:\lealone\target**目录中， <br>
+默认生成**lealone-x.y.z.tar.gz**和**lealone-x.y.z.zip**两个压缩文件，<br>
+其中x.y.z代表实际的版本号，下文假设把这两个文件中的任意一个解压到**E:\lealone-1.0.0**
+
+### 1.4. 启动Lealone (单机client-server模式)
+
+进入**E:\lealone-1.0.0\bin**目录，运行: `lealone.bat`
 <p>如果输出信息中看到`Lealone TcpServer started`表示启动成了。
 <p>要停止Lealone，直接按Ctrl + C
 
 ### 1.5. CRUD Example
+
+只需要懂JDBC和SQL就可以轻松看懂下面的代码:
 
 ```
 import java.sql.*;
@@ -55,17 +61,40 @@ public class CRUDExample {
 	}
 }
 ```
+把上面的代码存到一个CRUDExample.java文件 (目录随意) <br>
 
 编译: 
 > javac CRUDExample.java
 
 运行: 
-windows环境: 
-> java -classpath .;E:\lealone\git\target\lealone-x.y.z\lib\lealone-client-x.y.z.jar;E:\lealone\git\target\lealone-x.y.z\lib\lealone-common-x.y.z.jar CRUDExample
+> java -cp .;E:\lealone-1.0.0\lib\lealone-client-1.0.0.jar;E:\lealone-1.0.0\lib\lealone-common-1.0.0.jar CRUDExample
 
-linux环境:   
-> java -classpath .:E:\lealone\git\target\lealone-x.y.z\lib\lealone-client-x.y.z.jar:E:\lealone\git\target\lealone-x.y.z\lib\lealone-common-x.y.z.jar CRUDExample
 
+### 1.6. 启动Lealone (在单机上模拟cluster模式)
+
+如果1.4小节中的Lealone还在运行，按Ctrl + C停止Lealone，<br>
+接下来在单机上模拟有3个节点的Lealone集群:
+
+* 把E:\lealone-1.0.0目录中除bin、conf、lib子目录外的东西都删除，<br>
+  然后把E:\lealone-1.0.0目录拷贝3份，分别是E:\lealone-node1、E:\lealone-node2、E:\lealone-node3
+
+* 然后分别修改各自的**conf\lealone.yaml**文件<br>
+  把**run_mode**参数都改成**cluster** <br>
+  把**listen_address**参数分别改成**127.0.0.1、127.0.0.2、127.0.0.3**
+
+* 运行Lealone集群
+
+  先运行`E:\lealone-node1\bin\lealone.bat`  <br>
+  看到`Node /127.0.0.1 state jump to normal`后，Node1成功运行了；<br>
+  然后运行`E:\lealone-node2\bin\lealone.bat`和`E:\lealone-node3\bin\lealone.bat` <br>
+  如果在Node1的命令行控制台中看到类似下面的信息，说明Node2成功加入集群了，Node3类似: <br>
+  > Node /127.0.0.2 is now part of the cluster
+  
+  <p>**注:** lealone.yaml文件中配置了一个seeds: **"127.0.0.1"**，表示node1是种子节点，所以要选运行，<br>
+  node2和node3谁先运行不重要。
+
+* 运行1.5小节的CRUD Example，不需要改代码，运行方式也一样
+  
 
 # 2. 使用文档
 
