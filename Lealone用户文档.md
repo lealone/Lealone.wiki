@@ -124,7 +124,9 @@ public class CRUDExample {
 
 ### 3.2. 配置Lealone
 
-打开**E:\lealone-1.0.0\conf\lealone.yaml**文件，在文件最后加上下面这行代码启用pg_server <br/>
+打开**E:\lealone-1.0.0\conf\lealone.yaml**文件，<br/>
+在文件最后加上下面这行代码启用pg_server: <br/>
+
 > pg_server_enabled: true
 
 <br/>然后重新启动Lealone
