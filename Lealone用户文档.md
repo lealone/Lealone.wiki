@@ -8,6 +8,7 @@
 
 4. [使用Python客户端](https://github.com/codefollower/Lealone/wiki/Lealone%E7%94%A8%E6%88%B7%E6%96%87%E6%A1%A3#4-%E4%BD%BF%E7%94%A8python%E5%AE%A2%E6%88%B7%E7%AB%AF)
 
+5. [使用PostgreSQL客户端]()
 
 # 1. 快速入门
 
@@ -125,7 +126,9 @@ public class CRUDExample {
 
 > pg_server_enabled: true
 
-<br/>然后重新启动Lealone
+<br/>然后重新启动Lealone，启动成功后会看到类似下面的信息:<br/>
+> Lealone PgServer started, listening address: 127.0.0.1, port: 5211
+
 
 
 ### 4.3. 用Python交互式客户端访问Lealone
@@ -166,4 +169,59 @@ public class CRUDExample {
 	>>>
 	>>> cur.close()
 	>>>
+```
+
+# 5. 使用PostgreSQL客户端
+
+### 5.1. 安装PostgreSQL
+
+* [PostgreSQL Installation] (http://www.postgresql.org/docs/9.3/static/tutorial-install.html) 
+
+### 5.2. 配置Lealone
+
+打开**E:\lealone-1.0.0\conf\lealone.yaml**文件，<br/>
+在文件最后加上下面这行代码启用pg_server: <br/>
+
+> pg_server_enabled: true
+
+<br/>然后重新启动Lealone，启动成功后会看到类似下面的信息:<br/>
+> Lealone PgServer started, listening address: 127.0.0.1, port: 5211
+
+
+### 5.3. 用psql交互式客户端访问Lealone
+
+可以通过`psql --help`来了解psql的用法 <br>
+
+```
+C:\Users\Administrator>psql -h 127.0.0.1 -p 5211 -U test -W -d pg_test
+用户 test 的口令：   //比如输入test
+psql (9.3.2, 服务器 8.1.4)
+输入 "help" 来获取帮助信息.
+
+pg_test=> CREATE TABLE IF NOT EXISTS test (f1 int primary key, f2 long);
+UPDATE 0
+pg_test=> INSERT INTO test(f1, f2) VALUES(1, 2);
+INSERT 0 1
+pg_test=> SELECT * FROM test;
+ f1 | f2
+----+----
+  1 |  2
+(1 rows)
+
+pg_test=> UPDATE test SET f2 = 20;
+UPDATE 1
+pg_test=> SELECT * FROM test;
+ f1 | f2
+----+----
+  1 | 20
+(1 rows)
+
+pg_test=> DELETE FROM test;
+DELETE 1
+pg_test=> SELECT * FROM test;
+ f1 | f2
+----+----
+(0 rows)
+
+pg_test=>
 ```
