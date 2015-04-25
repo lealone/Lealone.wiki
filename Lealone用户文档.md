@@ -8,7 +8,7 @@
 
 4. [使用Python客户端](https://github.com/codefollower/Lealone/wiki/Lealone%E7%94%A8%E6%88%B7%E6%96%87%E6%A1%A3#4-%E4%BD%BF%E7%94%A8python%E5%AE%A2%E6%88%B7%E7%AB%AF)
 
-5. [使用PostgreSQL客户端]()
+5. [使用PostgreSQL客户端](https://github.com/codefollower/Lealone/wiki/Lealone%E7%94%A8%E6%88%B7%E6%96%87%E6%A1%A3#5-%E4%BD%BF%E7%94%A8postgresql%E5%AE%A2%E6%88%B7%E7%AB%AF)
 
 # 1. 快速入门
 
