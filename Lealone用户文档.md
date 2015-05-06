@@ -177,6 +177,8 @@ public class CRUDExample {
 
 * [PostgreSQL Installation] (http://www.postgresql.org/docs/9.3/static/tutorial-install.html) 
 
+* **安装PostgreSQL后，不需要启动PostgreSQL就可以通过psql访问Lealone**
+
 ### 5.2. 配置Lealone
 
 打开**E:\lealone-1.0.0\conf\lealone.yaml**文件，<br/>
