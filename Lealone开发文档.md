@@ -59,9 +59,9 @@ Lealone有三种运行模式：embedded、client_server、cluster <br>
 
   TCP server接收client端发来的请求，实现client和server之间的传输协议
 
-* lealone-storage-cbase/lealone-storage-mvstore
+* lealone-storage-mvdb/lealone-storage-mvstore
 
-  CBase存储引擎的代码
+  MVStore存储引擎的代码
 
 * lealone-storage-wiredtiger
 
