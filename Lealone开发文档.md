@@ -39,38 +39,82 @@ Lealone有三种运行模式：embedded、client_server、cluster <br>
 
 ### 6. Lealone源代码的目录结构
 
+
 * lealone-common
 
   公共代码，例如一些工具类
+
 
 * lealone-client
 
   客户端代码，实现了JDBC 4.0规范的常用功能
 
-* lealone-cluster
-
-  集群相关的代码
 
 * lealone-sql 
 
   SQL引擎的代码
 
-* lealone-server 
 
-  TCP server接收client端发来的请求，实现client和server之间的传输协议
+* lealone-mvdb 
 
-* lealone-storage-mvdb/lealone-storage-mvstore
+  包括MVTable、MVIndex这样的公用模式对象
 
-  MVStore存储引擎的代码
-
-* lealone-storage-wiredtiger
-
-  lealone的SQL引擎与WiredTiger存储引擎之间的桥接代码
 
 * lealone-transaction
 
   事务引擎的代码
 
+  
+* lealone-server 
+
+  TCP server接收client端发来的请求，实现client和server之间的传输协议
+
+
+* lealone-cluster
+
+  集群相关的代码
+
+
+* lealone-bootstrap
+
+  用来启动lealone
+
+
+* lealone-storage-mvstore
+
+  MVStore存储引擎的代码
+
+
+* lealone-storage-wiredtiger
+
+  WiredTiger存储引擎的客户端Java API
+
+
+* lealone-storage-engine
+
+  为MVStore和WiredTiger实现所有与StorageEngine相关的API
+
+
 * lealone-test
 
   所有测试用例的代码
+
+
+### 7. 各模块的依赖关系
+
+
+```
+bootstrap -> cluster -> server -> transaction -> mvdb -> sql -> client -> common
+
+transaction
+  -> mvdb
+  -> storage-mvstore -> common
+
+storage-engine
+  -> transaction
+  -> storage-wiredtiger
+
+test
+  -> bootstrap
+  -> storage-engine
+```
