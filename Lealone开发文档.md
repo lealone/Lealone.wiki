@@ -104,14 +104,12 @@ Lealone有三种运行模式：embedded、client_server、cluster <br>
 
 
 ```
-bootstrap -> cluster -> server -> transaction -> mvdb -> sql -> client -> common
-
-transaction
-  -> mvdb
-  -> storage-mvstore -> common
+bootstrap -> cluster -> server -> sql -> client -> common
 
 storage-engine
-  -> transaction
+  -> transaction -> common
+  -> mvdb -> sql
+  -> storage-mvstore -> common
   -> storage-wiredtiger
 
 test
