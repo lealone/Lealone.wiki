@@ -122,9 +122,10 @@ public class CRUDExample {
 ### 4.2. 配置Lealone
 
 打开**E:\lealone-1.0.0\conf\lealone.yaml**文件，<br/>
-在文件最后加上下面这行代码启用pg_server: <br/>
+在文件最后加上下面两行代码启用pg_server: <br/>
 
-> pg_server_enabled: true
+> pg_server_options:
+>   enabled: true //在enabled前面要加空格哦
 
 <br/>然后重新启动Lealone，启动成功后会看到类似下面的信息:<br/>
 > Lealone PgServer started, listening address: 127.0.0.1, port: 5211
@@ -182,9 +183,10 @@ public class CRUDExample {
 ### 5.2. 配置Lealone
 
 打开**E:\lealone-1.0.0\conf\lealone.yaml**文件，<br/>
-在文件最后加上下面这行代码启用pg_server: <br/>
+在文件最后加上下面两行代码启用pg_server: <br/>
 
-> pg_server_enabled: true
+> pg_server_options:
+>   enabled: true //在enabled前面要加空格哦
 
 <br/>然后重新启动Lealone，启动成功后会看到类似下面的信息:<br/>
 > Lealone PgServer started, listening address: 127.0.0.1, port: 5211
