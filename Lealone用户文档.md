@@ -32,7 +32,7 @@
 ### 1.4. 启动Lealone (单机client-server模式)
 
 进入**E:\lealone-1.0.0\bin**目录，运行: `lealone.bat`
-<p>如果输出信息中看到`TcpServer started`表示启动成了。
+<p>如果输出信息中看到`TcpServer started`表示启动成功了。
 <p>要停止Lealone，直接按Ctrl + C
 
 ### 1.5. CRUD Example
