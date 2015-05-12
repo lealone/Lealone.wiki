@@ -1,43 +1,57 @@
+# 目录
 
-### 1. 开发环境
+1. [Lealone开发测试环境搭建]()
+  * 1.1. [开发环境]()
+  * 1.2. [下载项目源代码]()
+  * 1.3. [代码导入到Eclipse]()
+  * 1.4. [设置代码风格]()
+  * 1.5. [运行测试用例]()
+
+2. [Lealone源代码的目录结构]()
+
+3. [Lealone各模块的依赖关系]()
+
+
+# 1. Lealone开发测试环境搭建
+
+### 1.1. 开发环境
 
 * Eclipse 3.8.2+
 * JDK 1.7+
 * Maven 2或3
 
-### 2. 下载项目源代码
+### 1.2. 下载项目源代码
 
-git clone https://github.com/codefollower/Lealone.git
+`git clone https://github.com/codefollower/Lealone.git`
 
-### 3. 把Lealone的代码导入Eclipse
+### 1.3. 代码导入到Eclipse
 
-如果在eclipse中安装了maven插件，比如m2eclipse，直接在eclipse中导入Lealone的maven工程即可；<br>
+如果在Eclipse中安装了maven插件，比如m2eclipse，直接在Eclipse中导入Lealone的maven工程即可；<br>
 否则的话，可以用命令行的方式: <br>
-mvn eclipse:eclipse <br>
-此命令会根据pom.xml生成一个eclipse工程项目，生成的文件放在与pom.xml平级的目录中，<br>
-然后在eclipse中选File->Import->General->Existing Projects into Workspace，<br>
-最后点Browse按钮找到刚才生成的eclipse工程项目。<br>
+`mvn eclipse:eclipse` <br>
+此命令会根据pom.xml生成多个Eclipse工程项目，生成的文件放在与pom.xml平级的目录中，<br>
+然后在Eclipse中选File->Import->General->Existing Projects into Workspace，<br>
+最后点Browse按钮找到刚才生成的那些Eclipse工程项目文件。<br>
 
-### 4. 启动Lealone并运行测试用例
+
+### 1.4. 设置代码风格
+
+在Eclipse中点Window->Preferences->Java->Code Style->Formatter->Import, <br>
+把lealone.code.style.xml文件导入进来，<br>
+提交代码时需要格式化，缩进用4个空格，文本文件编码使用UTF-8。
+
+### 1.5. 运行测试用例
 
 Lealone有三种运行模式：embedded、client_server、cluster <br>
 分别对应lealone-test子工程org.lealone.test.start包的3个子目录，里面有对应的启动程序，<br>
 比如以client_server模式来运行测试用例时，先运行TcpServerStart，<br>
 提示下面这行信息时就表示启动成功了:<br>
-`Lealone TCP Server started, listening address: localhost, port: 5210`
+`TcpServer started, listening address: 127.0.0.1, port: 5210`
 
-<br>
 然后在Eclipse中右击lealone-test子工程名，点Run As -> JUnit Test就可以跑所有测试用例了。
 
 
-### 5. Lealone的代码风格
-
-在Eclipse中点Window->Preferences->Java->Code Style->Formatter->Import,
-
-把lealone.code.style.xml文件导入进来，
-提交代码时需要格式化，缩进用4个空格，文本文件编码使用UTF-8。
-
-### 6. Lealone源代码的目录结构
+# 2. Lealone源代码的目录结构
 
 
 * lealone-common
@@ -100,7 +114,7 @@ Lealone有三种运行模式：embedded、client_server、cluster <br>
   所有测试用例的代码
 
 
-### 7. 各模块的依赖关系
+# 3. Lealone各模块的依赖关系
 
 
 ```
