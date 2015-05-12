@@ -1,3 +1,4 @@
+_**此文档已废弃，新文档已经转移到[这里](https://github.com/codefollower/Lealone/blob/master/docs/%E5%BA%94%E7%94%A8%E6%96%87%E6%A1%A3/%E7%94%A8%E6%88%B7%E6%96%87%E6%A1%A3.md)**_
 # 目录
 
 1. [快速入门](https://github.com/codefollower/Lealone/wiki/Lealone%E7%94%A8%E6%88%B7%E6%96%87%E6%A1%A3#1-%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8)

@@ -1,3 +1,5 @@
+_**此文档已废弃，新文档已经转移到[这里](https://github.com/codefollower/Lealone/blob/master/docs/%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E6%A8%A1%E5%9E%8B.md)**_
+
 ## 基于局部时间戳的多版本冲突与有效性检测的分布式事务模型
 
 这个事务模型的名字很长，概括来说有4个关健点(此事务模型简称为LMCV，取自4个关健点的英文首字母):
