@@ -1,0 +1,1 @@
+_**此Wiki已废弃，新文档已经转移到[这里](https://github.com/codefollower/Lealone/blob/master/docs/README.md)**_
